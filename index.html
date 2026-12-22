@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="不均声音（Bùjūn Shēngyīn）公式ウェブサイト。">
+  <meta name="theme-color" content="#17283d">
+  <title>不均声音 | BJSY</title>
+  <link rel="icon" href="https://taichi1129.github.io/favicon.png" type="image/png">
+
+  <style>
+    :root {
+      --navy: #17283d;
+      --navy-light: #263d56;
+      --gold: #b69a61;
+      --paper: #f7f6f2;
+      --ink: #202832;
+      --muted: #687482;
+      --line: #d9dfe4;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, "Noto Sans", sans-serif;
+      line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      background: var(--navy);
+      color: var(--white);
+      border-bottom: 5px solid var(--gold);
+    }
+
+    .topbar {
+      max-width: 1100px;
+      margin: auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: .06em;
+    }
+
+    .language-select {
+      background: transparent;
+      color: white;
+      border: 1px solid #aab6c3;
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-size: .9rem;
+      cursor: pointer;
+    }
+
+    .language-select option {
+      color: #202832;
+      background: white;
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: auto;
+      padding: 95px 24px 105px;
+    }
+
+    .eyebrow {
+      color: #d8c69d;
+      font-size: .8rem;
+      letter-spacing: .2em;
+      margin: 0 0 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      line-height: 1.15;
+      letter-spacing: .05em;
+      margin: 0;
+    }
+
+    .romanization {
+      color: #d8e0e8;
+      font-size: clamp(1rem, 3vw, 1.35rem);
+      margin-top: 18px;
+      letter-spacing: .08em;
+    }
+
+    .hero-description {
+      max-width: 650px;
+      color: #d1d9e1;
+      font-size: 1.05rem;
+      margin-top: 30px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 65px 24px 90px;
+    }
+
+    section {
+      margin-bottom: 65px;
+    }
+
+    h2 {
+      color: var(--navy);
+      font-size: 1.7rem;
+      margin: 0 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .intro {
+      max-width: 780px;
+      color: #394552;
+      font-size: 1.05rem;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .feature {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 23px;
+    }
+
+    .feature h3 {
+      color: var(--navy);
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: .94rem;
+      margin: 0;
+    }
+
+    .resource {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .resource h3 {
+      color: var(--navy);
+      font-size: 1.3rem;
+      margin: 0 0 8px;
+    }
+
+    .resource p {
+      color: var(--muted);
+      margin: 0;
+      font-size: .95rem;
+    }
+
+    .resource-button {
+      display: inline-block;
+      flex-shrink: 0;
+      background: var(--navy);
+      color: white;
+      padding: 12px 22px;
+      border-bottom: 3px solid var(--gold);
+      font-weight: 600;
+      transition: background .2s ease;
+    }
+
+    .resource-button:hover {
+      background: var(--navy-light);
+    }
+
+    footer {
+      background: var(--navy);
+      color: #c5ced8;
+      padding: 30px 24px;
+      text-align: center;
+      font-size: .85rem;
+    }
+
+    footer p {
+      margin: 5px 0;
+    }
+
+    @media (max-width: 700px) {
+      .hero {
+        padding: 70px 20px 80px;
+      }
+
+      main {
+        padding: 45px 18px 65px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .resource {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .topbar {
+        padding: 15px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="topbar">
+    <a class="brand" href="./index.html">BJSY</a>
+
+    <select
+      class="language-select"
+      id="language"
+      aria-label="Language"
+      onchange="changeLanguage(this.value)"
+    >
+      <option value="en">English</option>
+      <option value="zh">中文</option>
+      <option value="ja" selected>日本語</option>
+    </select>
+  </div>
+
+  <div class="hero">
+    <p class="eyebrow" data-i18n="eyebrow">音乐体系</p>
+    <h1>不均声音</h1>
+    <p class="romanization">Bùjūn Shēngyīn</p>
+    <p class="hero-description" data-i18n="hero">
+      不均声音是一种以非同步演奏为核心的音乐体系，强调各声部的独立性、声音之间的差异，以及演奏过程中的自然变化。
+    </p>
+  </div>
+</header>
+
+<main>
+
+  <section>
+    <h2 data-i18n="aboutTitle">关于不均声音</h2>
+    <p class="intro" data-i18n="about">
+      不均声音融合雅乐、甘美兰音乐以及汉语声调音乐等方面的特点。它不追求所有演奏者同时开始或同时结束，而是重视各声部之间独立而自由的声音关系。
+    </p>
+  </section>
+
+  <section>
+    <h2 data-i18n="featuresTitle">体系特点</h2>
+
+    <div class="features">
+
+      <div class="feature">
+        <h3 data-i18n="feature1Title">非同步性</h3>
+        <p data-i18n="feature1">
+          各声部可以拥有不同的演奏速度、开始时间和结束时间。
+        </p>
+      </div>
+
+      <div class="feature">
+        <h3 data-i18n="feature2Title">声音独立性</h3>
+        <p data-i18n="feature2">
+          各声部不必严格同步，可以形成不同层次的声音关系。
+        </p>
+      </div>
+
+      <div class="feature">
+        <h3 data-i18n="feature3Title">即兴表现</h3>
+        <p data-i18n="feature3">
+          演奏者可以在乐谱规定的范围内进行即兴演奏。
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="resourcesTitle">资料</h2>
+
+    <div class="resource">
+      <div>
+        <h3 data-i18n="textbookTitle">教科书（中国語）</h3>
+        <p data-i18n="textbookDescription">
+          不均声音体系、BJSY Notation 记谱法及作品乐谱的完整教材。
+        </p>
+      </div>
+
+      <a class="resource-button" href="./txtbk.html" data-i18n="textbookButton">
+        阅读教科书 →
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>不均声音 · Bùjūn Shēngyīn</p>
+  <p>BJSY Notation</p>
+</footer>
+
+<script>
+  const translations = {
+    en: {
+      eyebrow: "MUSICAL SYSTEM",
+      hero: "Bùjūn Shēngyīn is a musical system centered on asynchronous performance. It emphasizes the independence of individual parts, differences between sounds, and natural variation throughout performance.",
+      aboutTitle: "About Bùjūn Shēngyīn",
+      about: "Bùjūn Shēngyīn combines characteristics of gagaku, gamelan music, and music influenced by Chinese tones. Rather than requiring all performers to begin or finish together, it values independent and freely developing relationships between musical parts.",
+      featuresTitle: "Characteristics",
+      feature1Title: "Asynchrony",
+      feature1: "Each part may have its own tempo, starting point, and ending point.",
+      feature2Title: "Independence of Sound",
+      feature2: "Parts do not need to remain strictly synchronized and may form different layers of sound.",
+      feature3Title: "Improvisation",
+      feature3: "Performers may improvise within the boundaries established by the score.",
+      resourcesTitle: "Resources",
+      textbookTitle: "Textbook (Chinese)",
+      textbookDescription: "A comprehensive textbook covering the Bùjūn Shēngyīn system, BJSY Notation, and musical scores.",
+      textbookButton: "Read the Textbook →"
+    },
+
+    zh: {
+      eyebrow: "音乐体系",
+      hero: "不均声音是一种以非同步演奏为核心的音乐体系，强调各声部的独立性、声音之间的差异，以及演奏过程中的自然变化。",
+      aboutTitle: "关于不均声音",
+      about: "不均声音融合雅乐、甘美兰音乐以及汉语声调音乐等方面的特点。它不追求所有演奏者同时开始或同时结束，而是重视各声部之间独立而自由的声音关系。",
+      featuresTitle: "体系特点",
+      feature1Title: "非同步性",
+      feature1: "各声部可以拥有不同的演奏速度、开始时间和结束时间。",
+      feature2Title: "声音独立性",
+      feature2: "各声部不必严格同步，可以形成不同层次的声音关系。",
+      feature3Title: "即兴表现",
+      feature3: "演奏者可以在乐谱规定的范围内进行即兴演奏。",
+      resourcesTitle: "资料",
+      textbookTitle: "教科书",
+      textbookDescription: "不均声音体系、BJSY Notation 记谱法及作品乐谱的完整教材。",
+      textbookButton: "阅读教科书 →"
+    },
+
+    ja: {
+      eyebrow: "音楽体系",
+      hero: "不均声音は、非同期演奏を中心とする音楽体系です。各声部の独立性、音同士の差異、そして演奏中に生じる自然な変化を重視します。",
+      aboutTitle: "不均声音について",
+      about: "不均声音は雅楽、ガムラン音楽、中国語の声調音楽などの特徴を融合した音楽体系です。すべての演奏者が同時に開始・終了することを求めず、各声部が独立して自由に展開する音の関係を重視します。",
+      featuresTitle: "体系の特徴",
+      feature1Title: "非同期性",
+      feature1: "各声部は、それぞれ異なる演奏速度、開始時点、終了時点を持つことができます。",
+      feature2Title: "音の独立性",
+      feature2: "各声部は厳密に同期する必要がなく、異なる音の層を形成できます。",
+      feature3Title: "即興表現",
+      feature3: "演奏者は楽譜で定められた範囲内で即興演奏を行うことができます。",
+      resourcesTitle: "資料",
+      textbookTitle: "教科書（中国語）",
+      textbookDescription: "不均声音の体系、BJSY Notationの記譜法、作品の楽譜を収録した完全な教科書です。",
+      textbookButton: "教科書を読む →"
+    }
+  };
+
+  function changeLanguage(language) {
+    const dictionary = translations[language];
+
+    document.documentElement.lang = language === "zh"
+      ? "zh-CN"
+      : language;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+      const key = element.dataset.i18n;
+
+      if (dictionary[key]) {
+        element.textContent = dictionary[key];
+      }
+    });
+
+    document.title = language === "en"
+      ? "Bùjūn Shēngyīn | BJSY"
+      : language === "zh"
+        ? "不均声音 | BJSY"
+        : "不均声音 | BJSY";
+
+    document.querySelector("#language").value = language;
+  }
+
+  changeLanguage("ja");
+</script>
+
+</body>
+</html>
