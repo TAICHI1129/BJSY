@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="不均声音（Bùjūn Shēngyīn）及其 BJSY Notation 的完整入门与乐谱教材。">
+  <meta name="theme-color" content="#17283d">
+  <title>不均声音｜BJSY Notation 教科书</title>
+  <link rel="icon" href="https://taichi1129.github.io/favicon.png" type="image/png">
+  <style>
+    :root {
+      --navy: #17283d;
+      --navy-2: #263d56;
+      --gold: #b69a61;
+      --paper: #f7f6f2;
+      --ink: #202832;
+      --muted: #687482;
+      --line: #d9dfe4;
+      --white: #fff;
+      --soft: #edf1f4;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+      line-height: 1.8;
+    }
+    a { color: var(--navy-2); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: #8b6d32; }
+    header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 58px 22px 48px;
+      border-bottom: 5px solid var(--gold);
+    }
+    .hero, main, footer { max-width: 1080px; margin: 0 auto; }
+    .eyebrow {
+      color: #d8c69d;
+      letter-spacing: .18em;
+      font-size: .78rem;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+    h1 { font-size: clamp(2.2rem, 6vw, 4.1rem); line-height: 1.15; margin: 0; letter-spacing: .04em; }
+    .subtitle { color: #d8e0e8; font-size: 1.08rem; margin: 18px 0 0; }
+    .hero-meta { color: #c5ced8; font-size: .9rem; margin-top: 25px; }
+    main { padding: 34px 22px 80px; }
+    .intro {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--gold);
+      padding: 22px 25px;
+      margin: 0 0 32px;
+    }
+    nav {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 22px 25px;
+      margin: 0 0 42px;
+    }
+    nav h2 { margin: 0 0 10px; font-size: 1.12rem; }
+    nav ol { margin: 0; padding-left: 1.4rem; columns: 2; }
+    nav li { padding: 3px 0; break-inside: avoid; }
+    section { margin: 0 0 54px; scroll-margin-top: 20px; }
+    h2 {
+      color: var(--navy);
+      font-size: 1.75rem;
+      line-height: 1.35;
+      margin: 0 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--gold);
+    }
+    h3 { color: var(--navy-2); font-size: 1.2rem; margin: 28px 0 10px; }
+    p { margin: 10px 0; }
+    ul, ol { padding-left: 1.5rem; }
+    li { margin: 5px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      margin: 15px 0 22px;
+      font-size: .96rem;
+    }
+    th, td { border: 1px solid var(--line); padding: 10px 13px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: var(--white); font-weight: 600; }
+    tbody tr:nth-child(even) { background: #f1f3f5; }
+    code {
+      font-family: "Noto Sans Mono", "Consolas", monospace;
+      background: var(--soft);
+      color: #182b40;
+      padding: .12em .32em;
+      border-radius: 3px;
+      font-size: .94em;
+    }
+    pre {
+      overflow-x: auto;
+      background: #111e2c;
+      color: #edf3f8;
+      padding: 19px 21px;
+      border-radius: 5px;
+      line-height: 1.85;
+      font-size: .93rem;
+      border: 1px solid #263b50;
+      white-space: pre;
+    }
+    pre code { background: transparent; color: inherit; padding: 0; }
+    .note {
+      background: #f0eee8;
+      border-left: 3px solid var(--gold);
+      padding: 13px 17px;
+      margin: 16px 0;
+    }
+    .work {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 22px;
+      margin: 28px 0;
+    }
+    .work h3 { margin-top: 0; font-size: 1.35rem; }
+    .work .translation { color: var(--muted); font-size: .9rem; margin-top: -8px; }
+    .score-label { font-weight: 700; color: var(--navy); margin: 19px 0 5px; }
+    .score {
+      background: #111e2c;
+      color: #f0f4f7;
+      padding: 17px 19px;
+      border-radius: 4px;
+      overflow-x: auto;
+      white-space: pre;
+      font: .9rem/1.9 "Noto Sans Mono", "Consolas", monospace;
+    }
+    .small { color: var(--muted); font-size: .9rem; }
+    footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      padding: 24px 22px 40px;
+      font-size: .88rem;
+    }
+    @media (max-width: 650px) {
+      header { padding: 42px 19px 36px; }
+      main { padding: 25px 15px 60px; }
+      nav ol { columns: 1; }
+      table { font-size: .88rem; }
+      th, td { padding: 8px; }
+      .work { padding: 15px; }
+      pre, .score { font-size: .82rem; }
+    }
+    @media print {
+      body { background: white; }
+      header { background: white; color: black; border-bottom: 2px solid black; }
+      .subtitle, .hero-meta, .eyebrow { color: #333; }
+      nav, .intro, .work { break-inside: avoid; }
+      pre, .score { background: #f2f2f2; color: black; border: 1px solid #aaa; }
+      th { background: #ddd; color: black; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <p class="eyebrow">音乐体系与记谱法教材</p>
+    <h1>不均声音</h1>
+    <p class="subtitle">Bùjūn Shēngyīn · BJSY Notation</p>
+    <p class="hero-meta">基本理念・记谱规则・演奏方法・五首作品</p>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <p><strong>本书目的</strong></p>
+    <p>本教材介绍不均声音的基本理念、演奏原则及 BJSY Notation 的记谱方法，并收录五首练习作品的乐谱。乐谱以中文作为标准说明语言；歌唱语言不受中文限制，但所有歌词均以汉语拼音记录。</p>
+  </div>
+
+  <nav aria-label="目录">
+    <h2>目录</h2>
+    <ol>
+      <li><a href="#overview">体系概述</a></li>
+      <li><a href="#principles">基本理念与演奏原则</a></li>
+      <li><a href="#notation">BJSY Notation</a></li>
+      <li><a href="#pitch">相对音高记号</a></li>
+      <li><a href="#duration">音长记号</a></li>
+      <li><a href="#symbols">演奏记号</a></li>
+      <li><a href="#repeat">反复与移动记号</a></li>
+      <li><a href="#score-format">乐谱格式与声部</a></li>
+      <li><a href="#language">语言与歌词</a></li>
+      <li><a href="#works">作品乐谱</a></li>
+    </ol>
+  </nav>
+
+  <section id="overview">
+    <h2>第一章　体系概述</h2>
+    <p><strong>不均声音</strong>（Bùjūn Shēngyīn）是一种以非同步演奏为核心的音乐体系，融合雅乐、甘美兰音乐以及汉语声调音乐等方面的特点。</p>
+    <p>本体系不以所有演奏者同时发声、同时结束为目标，而是强调各声部之间的独立性、时间差异、音响层次与自然变化。</p>
+    <h3>名称</h3>
+    <table>
+      <tbody>
+        <tr><th>音乐体系名称</th><td>不均声音</td></tr>
+        <tr><th>记谱法名称</th><td>BJSY Notation</td></tr>
+        <tr><th>名称缩写</th><td>BJSY</td></tr>
+        <tr><th>标准说明语言</th><td>中文</td></tr>
+      </tbody>
+    </table>
+    <p>BJSY Notation 是不均声音所使用的记谱体系名称。它通过相对音高、音长标记及演奏记号记录音乐内容。</p>
+  </section>
+
+  <section id="principles">
+    <h2>第二章　基本理念与演奏原则</h2>
+    <ol>
+      <li><strong>非同步性：</strong>各声部不要求保持相同的速度、起点或终点。</li>
+      <li><strong>独立性：</strong>各声部可以独立进行，不必彼此对齐。</li>
+      <li><strong>呼吸与感受：</strong>音长原则上由演奏者根据呼吸与感受决定。</li>
+      <li><strong>余韵：</strong>声音的延续与消散是音乐表现的一部分。</li>
+      <li><strong>不协和：</strong>允许并积极运用不协和音响与不均衡的声音关系。</li>
+      <li><strong>即兴：</strong>允许演奏者在乐谱规定的范围内进行即兴演奏。</li>
+    </ol>
+    <h3>声部的开始与结束</h3>
+    <ul>
+      <li>各声部独立开始和结束。</li>
+      <li>一个声部结束后，其他声部可以继续演奏。</li>
+      <li>当最后一个声部结束时，整首作品结束。</li>
+    </ul>
+  </section>
+
+  <section id="notation">
+    <h2>第三章　BJSY Notation 的基本结构</h2>
+    <p>歌唱声部以音节为单位记录。每个音节都必须按照以下顺序书写：</p>
+    <div class="note"><strong>音节　＋　音高记号　＋　演奏记号群</strong></div>
+    <p>演奏记号群必须出现，可以由一个或多个记号组成。音长记号 <code>-</code> 是常用记号之一；根据演奏需要，也可以与其他记号组合。</p>
+    <pre><code>【歌】
+
+Yuè ↘一 - ~
+guāng ↗一 ! - - &lt;
+luò → = ~</code></pre>
+    <p>上述例子中，每个拼音音节后面都有音高记号和演奏记号。一个音节可以同时带有多个演奏记号。</p>
+    <h3>空格</h3>
+    <p>空格用于区分声音单位。空格本身不表示休止，也不规定演奏者必须停止发声。</p>
+  </section>
+
+  <section id="pitch">
+    <h2>第四章　相对音高记号</h2>
+    <p>不均声音采用相对音高。音高变化以紧接在前的音为基准，而不是以固定的绝对音高为基准。</p>
+    <table>
+      <thead><tr><th>记号</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td><code>↗一</code></td><td>比前一个音提高一阶。</td></tr>
+        <tr><td><code>↗二</code></td><td>比前一个音提高两阶。</td></tr>
+        <tr><td><code>↗三</code></td><td>比前一个音提高三阶。</td></tr>
+        <tr><td><code>↘一</code></td><td>比前一个音降低一阶。</td></tr>
+        <tr><td><code>↘二</code></td><td>比前一个音降低两阶。</td></tr>
+        <tr><td><code>↘三</code></td><td>比前一个音降低三阶。</td></tr>
+        <tr><td><code>→</code></td><td>保持与前一个音相同的音高。</td></tr>
+      </tbody>
+    </table>
+    <p>数字表示音高变化的阶数，使用汉字数字。记号必须写在相应音节或声音单位之后、演奏记号群之前。</p>
+  </section>
+
+  <section id="duration">
+    <h2>第五章　音长记号</h2>
+    <p>音长原则上由演奏者根据自身感受与呼吸决定。乐谱可以使用重复的横线提供相对时长的参考。</p>
+    <table>
+      <thead><tr><th>记号</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td><code>-</code></td><td>由演奏者决定的基准音长。</td></tr>
+        <tr><td><code>- -</code></td><td>基准音长的两倍。</td></tr>
+        <tr><td><code>- - -</code></td><td>基准音长的三倍。</td></tr>
+        <tr><td><code>- - - -</code></td><td>基准音长的四倍。</td></tr>
+      </tbody>
+    </table>
+    <p>横线数量增加时，表示相应倍数增加。它们是相对时长提示，不是固定秒数或统一节拍。</p>
+  </section>
+
+  <section id="symbols">
+    <h2>第六章　演奏记号</h2>
+    <p>以下记号属于不均声音原案中已有的记号。它们可以组合使用，一个声音单位通常可以同时使用多个演奏记号。</p>
+    <table>
+      <thead><tr><th>记号</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td><code>!</code></td><td>强烈发音或重音。</td></tr>
+        <tr><td><code>/</code></td><td>上升。</td></tr>
+        <tr><td><code>\</code></td><td>下降。</td></tr>
+        <tr><td><code>=</code></td><td>音高摇动。</td></tr>
+        <tr><td><code>&lt;</code></td><td>渐强。</td></tr>
+        <tr><td><code>&gt;</code></td><td>渐弱。</td></tr>
+        <tr><td><code>~</code></td><td>余韵或残响。</td></tr>
+        <tr><td><code>?</code></td><td>不确定的音高。</td></tr>
+        <tr><td><code>,</code></td><td>休止或呼吸。</td></tr>
+        <tr><td><code>.</code></td><td>声音结束。</td></tr>
+      </tbody>
+    </table>
+    <p>演奏记号可以根据音乐需要组合。例如：</p>
+    <pre><code>guāng ↗一 ! - - &lt;
+luò → = ~
+shī ↘二 - - &gt; .</code></pre>
+  </section>
+
+  <section id="repeat">
+    <h2>第七章　反复与移动记号</h2>
+    <h3>反复记号</h3>
+    <p>两个竖线 <code>|</code> 之间的内容按照前置数字所指定的次数额外反复。数字不包括第一次演奏。</p>
+    <table>
+      <thead><tr><th>形式</th><th>含义</th><th>总演奏次数</th></tr></thead>
+      <tbody>
+        <tr><td><code>一 | 内容 |</code></td><td>额外反复一次。</td><td>两次</td></tr>
+        <tr><td><code>二 | 内容 |</code></td><td>额外反复两次。</td><td>三次</td></tr>
+        <tr><td><code>三 | 内容 |</code></td><td>额外反复三次。</td><td>四次</td></tr>
+      </tbody>
+    </table>
+    <h3>移动记号</h3>
+    <p>带有相同汉字数字的移动记号互相对应。</p>
+    <table>
+      <thead><tr><th>形式</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td><code>一 ^</code></td><td>移动到对应的 <code>一 ⌄</code>。</td></tr>
+        <tr><td><code>二 ^</code></td><td>移动到对应的 <code>二 ⌄</code>。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="score-format">
+    <h2>第八章　乐谱格式与声部</h2>
+    <p>乐谱的标题、声部名称和演奏说明以中文书写。现行作品使用以下声部名称：</p>
+    <table>
+      <thead><tr><th>声部</th><th>主要内容</th></tr></thead>
+      <tbody>
+        <tr><td>【歌】</td><td>歌唱声部。</td></tr>
+        <tr><td>【管】</td><td>管乐声部。</td></tr>
+        <tr><td>【金】</td><td>金属打击乐声部。</td></tr>
+        <tr><td>【气】</td><td>持续性、气息性或氛围性声音声部。</td></tr>
+      </tbody>
+    </table>
+    <p>各声部按照自身的乐谱独立演奏。不同声部之间不要求逐音对齐，也不要求同时结束。</p>
+  </section>
+
+  <section id="language">
+    <h2>第九章　语言与歌词</h2>
+    <ul>
+      <li>中文是乐谱的标准说明语言。</li>
+      <li>歌唱语言不受限制，但强烈推荐使用中文。</li>
+      <li>无论使用何种语言，歌词均以汉语拼音记录。</li>
+      <li>汉语拼音在此用于记录发音，不代表将歌词翻译成中文。</li>
+      <li>原语言中不存在于中文的音，使用最接近的中文音代替。</li>
+      <li>非中文歌词应尽可能保留原语言的发音、节奏和语调特征，同时遵守近似中文音的替换原则。</li>
+    </ul>
+    <div class="note">非中文歌词的拼音转写属于近似音记录。它不应被误认为原语言的标准拼写或中文翻译。</div>
+  </section>
+
+  <section id="works">
+    <h2>第十章　作品乐谱</h2>
+    <p>以下收录五首作品。歌唱声部按照“音节—音高—演奏记号群”的顺序逐音节书写。每个音节均带有音高记号及至少一个演奏记号。</p>
+
+    <article class="work">
+      <h3>一、《月光之波》</h3>
+      <p class="translation">月光之波</p>
+      <p class="score-label">【歌】</p>
+      <div class="score">Yuè ↘一 - ~
+guāng ↗一 ! - - &lt;
+luò → = -
+zài ↘一 -
+hǎi ↗一 - ~
+miàn ↘二 - - &gt;
+
+Wēi ↗一 -
+fēng → ~ -
+qīng ↘一 -
+qīng ↗一 -
+guò ↘一 - ~
+
+Bō ↗二 ! -
+làng ↘一 -
+huǎn → = -
+huǎn ↗一 -
+liú ↘一 -
+dòng → - ~
+
+Xīng ↗三 ! -
+chén ↘一 -
+yìng → -
+zài ↗一 -
+shuǐ ↘一 -
+zhōng → - ~
+
+Yuè ↗一 -
+guāng ↗二 - &lt;
+yǒng ↘一 -
+bù → -
+xiāo ↘一 -
+shī ↘二 - - ~ .</div>
+      <p class="score-label">【管】</p>
+      <div class="score">↗一 - ~
+↗二 - -
+↘一 -
+↘二 - ~
+
+↗一 -
+↘一 - ~
+↗二 - -
+→ - ~</div>
+      <p class="score-label">【金】</p>
+      <div class="score">↗三 ! -
+↘一 -
+↗二 ! -
+↘三 -
+↗一 - ~</div>
+      <p class="score-label">【气】</p>
+      <div class="score">↗一 - - -
+↘一 - - - -
+↗二 - - - - -
+↘二 - - - - - -</div>
+    </article>
+
+    <article class="work">
+      <h3>二、《竹林》</h3>
+      <p class="score-label">【歌】</p>
+      <div class="score">Qīng ↗一 -
+zhú → - ~
+lì ↘一 -
+yú ↗一 -
+shān → -
+jiān ↘一 - ~
+
+Qīng ↗一 -
+fēng → - ~
+chuān ↗一 -
+guò ↘一 -
+zhú → -
+lín ↘一 - ~
+
+Zhú ↗二 ! -
+yè ↘一 -
+suí → -
+fēng ↗一 -
+yáo ↘一 -
+dòng → - ~
+
+Niǎo ↗三 ! -
+shēng ↘一 -
+yuǎn ↗一 -
+yuǎn ↘一 -
+chuán ↗一 -
+lái → - ~
+
+Shān ↗一 -
+lín → -
+yī ↘一 -
+rán ↗一 -
+níng ↘一 -
+jìng → - - ~ .</div>
+      <p class="score-label">【管】</p>
+      <div class="score">↗一 - ~
+↘一 -
+↗二 - -
+→ - ~
+
+↗一 -
+→ -
+↘一 -
+↗二 - ~</div>
+      <p class="score-label">【金】</p>
+      <div class="score">↗二 ! -
+↘一 -
+↗三 ! -
+↘二 - ~</div>
+      <p class="score-label">【气】</p>
+      <div class="score">↗一 - - -
+→ - - - -
+↘一 - - - - -
+↗一 - - - - - -</div>
+    </article>
+
+    <article class="work">
+      <h3>三、《万华虚空》</h3>
+      <p class="score-label">【歌】</p>
+      <div class="score">Wàn ↗一 -
+xiàng ↘一 -
+shēng ↗二 ! -
+yú → -
+xū ↗一 -
+kōng ↘二 - - ~
+
+Xīng ↗三 ! -
+hé ↘一 -
+wú → -
+biān ↗一 -
+wú ↘一 -
+jì ↘二 - - ~
+
+Guāng ↗一 -
+yǐng ↘一 -
+jiāo ↗二 -
+cuò ↘一 -
+liú ↗一 -
+zhuǎn ↘二 - - ~
+
+Wàn ↗二 ! -
+wù ↘一 -
+gè → -
+zì ↗一 -
+yùn ↘一 -
+xíng → - ~
+
+Tiān ↗三 ! -
+dì ↘一 -
+méi ↗一 -
+yǒu ↘一 -
+zhōng ↗一 -
+diǎn ↘二 - - ~ .</div>
+      <p class="score-label">【管】</p>
+      <div class="score">↗二 -
+↘一 -
+↗三 - ~
+
+↘二 -
+↗一 -
+→ - ~
+
+↗一 -
+↗二 -
+↘一 - ~</div>
+      <p class="score-label">【金】</p>
+      <div class="score">↗三 ! -
+↘二 -
+↗一 ! -
+↘三 -
+→ - ~</div>
+      <p class="score-label">【气】</p>
+      <div class="score">↗一 - - -
+↗二 - - - -
+↘一 - - - - -
+→ - - - - - -</div>
+    </article>
+
+    <article class="work">
+      <h3>四、《废藩琉球》</h3>
+      <p class="small">冲绳语歌词。以下拼音为按中文近似音所作的记音，不是冲绳语的标准罗马字拼写。</p>
+      <p class="score-label">【歌】</p>
+      <div class="score">Wū ↗一 - qí ↘一 - nà → - ~
+nǔ ↘一 - xī ↗一 - mǎ → - ~
+
+Wū ↗一 - qí ↘一 - nà → -
+nǔ ↘一 - kǔ ↗一 - tū ↘一 - bā → - ~
+
+Nǔ ↘一 - kǎ ↗一 - xī → -
+nǔ ↗一 - qī ↘一 - mǔ ↗一 - gǔ ↘一 - kǔ ↗一 - lǔ → - - ~
+
+Xī ↗一 - mǎ ↘一 -
+nǔ ↗一 - kǎ ↘一 - jī ↗一 -
+nǔ ↘一 - fǔ ↗一 - chūn → - - ~
+
+Wǎ ↗二 ! - tā ↘一 -
+lǔ ↗一 - chū ↘二 - - ~ .</div>
+      <p class="score-label">【管】</p>
+      <div class="score">↗一 -
+↘一 -
+↗二 - ~
+
+↘一 -
+↗一 -
+→ - ~
+
+↗二 -
+↘一 -
+↗一 - ~</div>
+      <p class="score-label">【金】</p>
+      <div class="score">↗三 ! -
+↘一 -
+↗二 ! -
+↘三 - ~</div>
+      <p class="score-label">【气】</p>
+      <div class="score">↗一 - - -
+↘一 - - - -
+→ - - - - -
+↗二 - - - - - -</div>
+    </article>
+
+    <article class="work">
+      <h3>五、《想念北韩》</h3>
+      <p class="score-label">【歌】</p>
+      <div class="score">Yuǎn ↗一 -
+fāng ↘一 -
+de → -
+shān ↗一 -
+yǔ ↘一 -
+hé → - ~
+
+Nà ↗一 -
+lǐ ↘一 -
+de → -
+rén ↗一 -
+men ↘一 -
+a → - ~
+
+Yuàn ↗二 ! -
+nǐ ↘一 -
+men ↗一 -
+píng ↘一 -
+ān → - ~
+
+Yuàn ↗一 -
+míng ↗二 -
+rì ↘一 -
+yǒu ↗一 -
+xī ↘一 -
+wàng → - ~
+
+Sī ↗二 -
+niàn ↘一 -
+yuè ↗一 -
+guò ↘一 -
+shān ↗一 -
+hǎi ↘二 - - ~ .</div>
+      <p class="score-label">【管】</p>
+      <div class="score">↗一 -
+↘一 -
+↗二 - ~
+
+↘一 -
+↗一 -
+↘一 - ~
+
+↗二 -
+↘一 -
+↗一 - ~
+
+↘二 -
+↗一 -
+↘一 - ~</div>
+      <p class="score-label">【金】</p>
+      <div class="score">↗三 ! -
+↘一 -
+↗二 ! -
+↘三 - ~</div>
+      <p class="score-label">【气】</p>
+      <div class="score">↗一 - - -
+↘一 - - - -
+↗二 - - - - -
+↘二 - - - - - -</div>
+    </article>
+  </section>
+
+  <section id="conclusion">
+    <h2>附录　演奏时应记住的原则</h2>
+    <ol>
+      <li>不均声音的核心是各声部之间的独立与非同步。</li>
+      <li>音高采用相对变化，依据前一个音确定。</li>
+      <li>音长以演奏者的感受和呼吸为基础，横线只提供比例参考。</li>
+      <li>每个歌唱音节都按照“音节—音高—演奏记号群”的顺序书写。</li>
+      <li>演奏记号可以多个并用。</li>
+      <li>即兴演奏必须处于乐谱所规定的范围内。</li>
+      <li>最后一个声部结束时，整首作品才结束。</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>不均声音 · BJSY Notation</p>
+  <p>本教材为不均声音体系与记谱法的说明及作品乐谱汇编。</p>
+</footer>
+</body>
+</html>
