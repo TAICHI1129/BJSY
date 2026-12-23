@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="不均声音（Bùjūn Shēngyīn）公式ウェブサイト。">
   <meta name="theme-color" content="#17283d">
-  <title>不均声音 | BJSY</title>
+  <title>不均声音 — BJSY</title>
   <link rel="icon" href="https://taichi1129.github.io/favicon.png" type="image/png">
 
   <style>
@@ -398,16 +398,15 @@
       }
     });
 
-    document.title = language === "en"
-      ? "Bùjūn Shēngyīn | BJSY"
-      : language === "zh"
-        ? "不均声音 | BJSY"
-        : "不均声音 | BJSY";
-
     document.querySelector("#language").value = language;
   }
 
-  changeLanguage("en");
+  const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
+  const defaultLanguage = Object.prototype.hasOwnProperty.call(translations, requestedLanguage)
+    ? requestedLanguage
+    : "en";
+
+  changeLanguage(defaultLanguage);
 </script>
 
 </body>
